@@ -51,4 +51,7 @@ The mercury endpoint is a bit different and has a single command `mercury.reques
 
 Eventually:
 - `headers`, standard HTTP headers
+
+### API client
+To make the debugging process easier, a very simple client has been created. You can find it in the `api-client` module. It requires the `api` module to be running. To connect use `ws://localhost:24879`.
               
