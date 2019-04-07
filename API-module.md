@@ -3,6 +3,15 @@ The `api` module provides provides an easy-to-use API to control the player in i
 - `player`, to control the player (play, pause, next, ...)
 - `mercury`, to send requests to Hermes directly
 
+## The protocol
+The WebSocket server listens to requests on port `24879` by default. It uses the [JSON-RPC 2.0 standard](https://www.jsonrpc.org/specification). The `method` field is composed by the prefix + `.` + the suffix. `params` is an object containing the request arguments.
+
+#### Example requests:
+- Resume playback: `{"jsonrpc": "2.0", "id": 1234, "method": "player.play"}`
+- Request track metadata: `{"jsonrpc": "2.0", "id": 1234, "method": "metadata.track", "params": {"uri": "spotify:track:4XBOUjNwPXBn4cNprjJUNz"}}`
+- Send Mercury requests (get station from track): `{"jsonrpc": "2.0", "id": 1234, "method": "mercury.request", "params": {"method": "GET", "uri": "hm://radio-apollo/v3/stations/spotify:track:4XBOUjNwPXBn4cNprjJUNz"}}`
+
+
 ## Metadata
 
 All metadata endpoints start with `metadata.`, the suffixes available are:
@@ -12,6 +21,16 @@ All metadata endpoints start with `metadata.`, the suffixes available are:
 - `artist`, to request metadata about an artist
 - `album`, to request metadata about an album
 - `episode`, to request metadata about an episode
+
+The content id can be provided in three different ways:
+- Spotify Uri (`spotify:track:4XBOUjNwPXBn4cNprjJUNz`)
+- GID (`a3048891d6e5410891802b89f24fb209`)
+- Base62 (`4XBOUjNwPXBn4cNprjJUNz`)
+
+For the endpoint to parse it correctly, it should be send with a different key accordingly to its type, respectively:
+- `uri`, (`{"jsonrpc": "2.0", "id": 1234, "method": "metadata.track", "params": {"uri": "spotify:track:4XBOUjNwPXBn4cNprjJUNz"}}`)
+- `gid`, (`{"jsonrpc": "2.0", "id": 1234, "method": "metadata.track", "params": {"gid": "a3048891d6e5410891802b89f24fb209"}}`)
+- `base62`, (`{"jsonrpc": "2.0", "id": 1234, "method": "metadata.track", "params": {"base62": "4XBOUjNwPXBn4cNprjJUNz"}}`)
 
 
 ## Player
